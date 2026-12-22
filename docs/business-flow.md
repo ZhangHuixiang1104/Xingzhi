@@ -8,7 +8,7 @@
 
 手动消费保存在独立表，标记为用户输入，可进入账目页统计，但不修改银行 / Demo 余额、资金版本或现金流预测。预计收入、信用额度、待到账退款也不会直接成为当前现金。
 
-入口：[finance-accounts.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/routes/finance-accounts.ts) · [finance-facts.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/finance-facts.ts)
+入口：[finance-accounts.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/routes/finance-accounts.ts) · [finance-facts.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/finance-facts.ts)
 
 ## 2. 安排自然月预算
 
@@ -18,7 +18,7 @@
 
 新增、编辑、取消前可预览影响；用户确认时，后端再检查当前版本。普通非订单计划按上海日期独立判断完成，界面完成状态不等于已经实际消费。
 
-入口：[budget-periods.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/budget-periods.ts) · [budget-cashflow.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/budget-cashflow.ts)
+入口：[budget-periods.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/budget-periods.ts) · [budget-cashflow.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/budget-cashflow.ts)
 
 ## 3. 用 AI 理解和整理需求
 
@@ -28,7 +28,7 @@ Agent 根据问题读取本人预算或所选月份汇总，必要时查询登�
 
 草稿持久化后可以继续查看。用户补充信息、选择本人周期并重新预览影响，再逐项进入正式计划确认。保存、采纳草稿本身不自动建单或付款。
 
-入口：[consumer-agent-runtime.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-runtime.ts) · [planning-drafts.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/routes/planning-drafts.ts)
+入口：[consumer-agent-runtime.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-runtime.ts) · [planning-drafts.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/routes/planning-drafts.ts)
 
 ## 4. 情况变化后重新评估
 
@@ -38,7 +38,7 @@ Agent 根据问题读取本人预算或所选月份汇总，必要时查询登�
 
 普通流水与计划的新增关联入口已停用，当前仅保留历史关联查询与解除，不将其展示成可新增功能。
 
-入口：[budget-adjustments.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/budget-adjustments.ts) · [budget-ledger-links.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/routes/budget-ledger-links.ts)
+入口：[budget-adjustments.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/budget-adjustments.ts) · [budget-ledger-links.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/routes/budget-ledger-links.ts)
 
 ## 5. 可选扩展：消费与售后
 
@@ -48,10 +48,10 @@ Agent 根据问题读取本人预算或所选月份汇总，必要时查询登�
 
 取消与退款沿原订单处理。未付款时是关单；已付款时按规则提交取消或退款。渠道退款成功与账户已到账分开保存，未知结果先复核原业务号。商户只能处理所属商品订单，审核者只读获配周期的脱敏证据。
 
-入口：[purchase-commit.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/purchase-commit.ts) · [consumer-aftercare.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-aftercare.ts) · [worker-runtime.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/worker-runtime.ts)
+入口：[purchase-commit.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/purchase-commit.ts) · [consumer-aftercare.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-aftercare.ts) · [worker-runtime.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/worker-runtime.ts)
 
 ## 6. 当前环境
 
 Demo 账户、Simulation 和支付宝 Sandbox 分别标明来源。当前没有可以据此宣称的真实银行生产接入或生产支付闭环。
 
-[原业务规则](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/02-business-rules.md) · [原产品说明](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/01-product.md)
+[原业务规则](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/02-business-rules.md) · [原产品说明](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/01-product.md)

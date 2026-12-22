@@ -6,7 +6,7 @@
 
 微信小程序 / H5 · Vue 3 · TypeScript · Fastify · PostgreSQL · AI Agent
 
-[界面设计参考](#界面设计参考) · [业务闭环](#业务闭环) · [工程亮点](#工程亮点) · [技术架构](#技术架构) · [代码导航](docs/code-map.md)
+[公开源码](https://github.com/ZhangHuixiang1104/Gonghang) · [界面设计参考](#界面设计参考) · [业务闭环](#业务闭环) · [工程亮点](#工程亮点) · [技术架构](#技术架构) · [代码导航](docs/code-map.md)
 
 </div>
 
@@ -16,7 +16,9 @@
 
 消费者端使用 **Taro + Vue 3 + TypeScript**，同一套业务源码构建微信小程序和 H5；后端采用 **Fastify + PostgreSQL**，提供资金计算、预算管理、订单与任务恢复；独立 Vue 网页承载商户处理与审核查看。AI 通过受控业务工具读取事实、解释资金情况和保存待确认草稿，正式计划与交易仍由用户确认。
 
-本仓库作为团队协作项目的个人作品集入口，整理产品、设计与工程实现，并链接原协作仓库中的代码。当前项目用于本地联调与竞赛演示，真实银行接入、生产支付及完整微信设备验收不属于已完成能力。
+**[公开应用源码：ZhangHuixiang1104/Gonghang](https://github.com/ZhangHuixiang1104/Gonghang)**，包含消费者端、商户 / 审核网页、服务端、Worker、共享契约和测试；Fork 自团队协作仓库，保留提交历史和全部分支。
+
+本仓库作为团队协作项目的个人作品集入口，整理产品、设计与工程实现，代码导航直接链接到上述个人 Fork。当前项目用于本地联调与竞赛演示，真实银行接入、生产支付及完整微信设备验收不属于已完成能力。
 
 | 产品入口 | 可以完成什么 |
 | --- | --- |
@@ -38,13 +40,13 @@
     <th>AI · 需求与草稿</th>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/2116657276/Gonghang/26fafed6e40f6e4be2235237ea91c2e65e8eba06/%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE/%E8%A1%8C%E6%AD%A2%E9%A6%96%E9%A1%B5UI%E8%AE%BE%E8%AE%A1-v1.png" width="260" alt="行止首页 UI 设计参考稿"></td>
-    <td><img src="https://raw.githubusercontent.com/2116657276/Gonghang/26fafed6e40f6e4be2235237ea91c2e65e8eba06/%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE/%E8%A1%8C%E6%AD%A2%E8%AE%A1%E5%88%92UI%E8%AE%BE%E8%AE%A1-v1.png" width="260" alt="行止计划页 UI 设计参考稿"></td>
-    <td><img src="https://raw.githubusercontent.com/2116657276/Gonghang/26fafed6e40f6e4be2235237ea91c2e65e8eba06/%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE/%E8%A1%8C%E6%AD%A2AIUI%E8%AE%BE%E8%AE%A1-v1.png" width="260" alt="行止 AI 页 UI 设计参考稿"></td>
+    <td><img src="https://raw.githubusercontent.com/ZhangHuixiang1104/Gonghang/26fafed6e40f6e4be2235237ea91c2e65e8eba06/%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE/%E8%A1%8C%E6%AD%A2%E9%A6%96%E9%A1%B5UI%E8%AE%BE%E8%AE%A1-v1.png" width="260" alt="行止首页 UI 设计参考稿"></td>
+    <td><img src="https://raw.githubusercontent.com/ZhangHuixiang1104/Gonghang/26fafed6e40f6e4be2235237ea91c2e65e8eba06/%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE/%E8%A1%8C%E6%AD%A2%E8%AE%A1%E5%88%92UI%E8%AE%BE%E8%AE%A1-v1.png" width="260" alt="行止计划页 UI 设计参考稿"></td>
+    <td><img src="https://raw.githubusercontent.com/ZhangHuixiang1104/Gonghang/26fafed6e40f6e4be2235237ea91c2e65e8eba06/%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE/%E8%A1%8C%E6%AD%A2AIUI%E8%AE%BE%E8%AE%A1-v1.png" width="260" alt="行止 AI 页 UI 设计参考稿"></td>
   </tr>
 </table>
 
-[查看原始设计素材](https://github.com/2116657276/Gonghang/tree/26fafed6e40f6e4be2235237ea91c2e65e8eba06/%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE)。设计稿由原项目协作材料提供，本展示仓库不另行声明独立设计署名。
+[查看原始设计素材](https://github.com/ZhangHuixiang1104/Gonghang/tree/26fafed6e40f6e4be2235237ea91c2e65e8eba06/%E5%89%8D%E7%AB%AF%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE)。设计稿由原项目协作材料提供，本展示仓库不另行声明独立设计署名。
 
 ## 业务闭环
 
@@ -85,7 +87,7 @@ flowchart TD
 
 草稿可在之后继续查看、补充和预览，正式加入计划仍需逐项确认。消费者 Agent 工具不包含付款、建单、取消或退款执行。
 
-阅读：[Agent 运行层](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-runtime.ts) · [四个业务工具](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-planning-tools.ts) · [输出约束](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-response.ts)
+阅读：[Agent 运行层](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-runtime.ts) · [四个业务工具](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-planning-tools.ts) · [输出约束](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-response.ts)
 
 ## 工程亮点
 
@@ -138,6 +140,6 @@ flowchart TB
 
 ## 协作与来源
 
-原协作仓库：[2116657276/Gonghang](https://github.com/2116657276/Gonghang)。本次材料基于 [`26fafed`](https://github.com/2116657276/Gonghang/commit/26fafed6e40f6e4be2235237ea91c2e65e8eba06) 整理，源码链接固定到该版本。
+公开源码：[ZhangHuixiang1104/Gonghang](https://github.com/ZhangHuixiang1104/Gonghang)。上游协作仓库：[2116657276/Gonghang](https://github.com/2116657276/Gonghang)。本次材料基于 [`26fafed`](https://github.com/ZhangHuixiang1104/Gonghang/commit/26fafed6e40f6e4be2235237ea91c2e65e8eba06) 整理，源码链接固定到该版本。
 
-这是团队协作项目的个人展示材料，描述的是项目整体能力，不将全部实现归为个人独立完成。本仓库不迁移原项目应用源码、业务数据库或私有配置；具体个人分工以实际参与记录为准。
+这是团队协作项目的个人展示材料，描述的是项目整体能力，不将全部实现归为个人独立完成。应用源码由个人 Fork 提供，本展示仓库整理说明与设计材料，不包含业务数据库或私有配置；具体个人分工以实际参与记录为准。

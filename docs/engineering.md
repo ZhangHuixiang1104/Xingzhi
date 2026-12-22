@@ -10,7 +10,7 @@
 
 Agent 工具调用这套领域逻辑，模型不承担最终资金核算。输出校验将模型提到的金额和日期与工具事实匹配，不匹配时使用事实模板。它能约束部分数字转述错误，但不能证明回答的全部语义都正确。
 
-阅读：[现金流引擎](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/cashflow-engine.ts) · [预算事实组织](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/budget-cashflow.ts) · [回答检查与模板](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-response.ts)
+阅读：[现金流引擎](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/cashflow-engine.ts) · [预算事实组织](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/budget-cashflow.ts) · [回答检查与模板](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-response.ts)
 
 ## 2. 工具白名单、草稿与执行确认
 
@@ -18,7 +18,7 @@ Agent 工具调用这套领域逻辑，模型不承担最终资金核算。输�
 
 草稿与正式预算分别持久化；工具保存草稿不能直接激活预算、建单、付款或退款。运行状态与产物可追踪，代码限制每轮模型调用不超过 8 次、工具调用不超过 20 次，并包含取消、成本预留和结算逻辑。这些是代码中的限制，不代表经过容量测试的性能指标。
 
-阅读：[工具声明](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-planning-tools.ts) · [运行层](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-runtime.ts)
+阅读：[工具声明](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-planning-tools.ts) · [运行层](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/consumer-agent-runtime.ts)
 
 ## 3. 请求重试与过期确认
 
@@ -26,7 +26,7 @@ Agent 工具调用这套领域逻辑，模型不承担最终资金核算。输�
 
 最终建单还会对账户、相关周期、购买意图与已有订单加行锁并复核版本、归属和资金依据。幂等控制重放，版本检查防止基于旧事实继续确认，两者承担不同职责。
 
-阅读：[idempotency.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/idempotency.ts) · [purchase-commit.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/purchase-commit.ts)
+阅读：[idempotency.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/idempotency.ts) · [purchase-commit.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/purchase-commit.ts)
 
 ## 4. 数据库任务、租约与结果复核
 
@@ -36,7 +36,7 @@ Worker 从 `jobs` 与 `operations` 领取符合当前支付环境的任务。领
 
 对于付款、关单或退款结果未知的情况，保留原业务号与状态，通过查单、退款查询或人工任务继续核对。任务恢复不等于任意重放外部金融动作。
 
-阅读：[worker-runtime.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/worker-runtime.ts) · [channel-worker.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/channel-worker.ts)
+阅读：[worker-runtime.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/worker-runtime.ts) · [channel-worker.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/channel-worker.ts)
 
 ## 5. 会话、资源归属与跨角色权限
 
@@ -44,7 +44,7 @@ Worker 从 `jobs` 与 `operations` 领取符合当前支付环境的任务。领
 
 消费者限定本人资源；商户订单归属在建单时由购买意图、报价和登记商品固化；审核者只读明确分配的周期及脱敏证据。Cookie 写请求保留来源检查，页面按钮显隐不代替后端授权。
 
-阅读：[session.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/auth/session.ts) · [guards.ts](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/auth/guards.ts) · [商户领域](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/merchant-consumer.ts) · [审核接口](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/routes/budget-review.ts)
+阅读：[session.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/auth/session.ts) · [guards.ts](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/auth/guards.ts) · [商户领域](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/domain/merchant-consumer.ts) · [审核接口](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/apps/server/src/routes/budget-review.ts)
 
 ## 6. 验证范围
 

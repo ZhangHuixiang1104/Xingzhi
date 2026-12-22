@@ -31,9 +31,9 @@
 
 ## 本地运行入口
 
-应用源码位于 [原协作仓库](https://github.com/2116657276/Gonghang)，本展示仓库不包含可直接启动的应用源码。
+应用源码位于 [个人 Fork：ZhangHuixiang1104/Gonghang](https://github.com/ZhangHuixiang1104/Gonghang)，保留上游提交历史。本展示仓库提供项目材料，运行时请克隆上述源码仓库。
 
-原仓库环境为 Node.js 22、pnpm 11 与 PostgreSQL。先阅读 [启动说明](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/README.md)，准备本机私有配置后，在原仓库根目录执行：
+原仓库环境为 Node.js 22、pnpm 11 与 PostgreSQL。先阅读 [启动说明](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/README.md)，准备本机私有配置后，在原仓库根目录执行：
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -66,4 +66,4 @@ pnpm build
 
 小程序页面脚本不等于实际 UI 渲染和真机验收。原仓库的通用 build 不替代小程序 H5 / 微信构建。
 
-[当前开发状态](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/04-development.md) · [逐轮验证记录](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/06-verification-log.md) · [完整验收步骤](https://github.com/2116657276/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/05-acceptance-and-demo.md)
+[当前开发状态](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/04-development.md) · [逐轮验证记录](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/06-verification-log.md) · [完整验收步骤](https://github.com/ZhangHuixiang1104/Gonghang/blob/26fafed6e40f6e4be2235237ea91c2e65e8eba06/xingzhi/doc/05-acceptance-and-demo.md)
