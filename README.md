@@ -6,7 +6,7 @@
 
 微信小程序 / H5 · Vue 3 · TypeScript · Fastify · PostgreSQL · AI Agent
 
-[公开源码](https://github.com/ZhangHuixiang1104/Gonghang) · [界面设计参考](#界面设计参考) · [业务闭环](#业务闭环) · [工程亮点](#工程亮点) · [技术架构](#技术架构) · [代码导航](docs/code-map.md)
+[公开源码](https://github.com/ZhangHuixiang1104/Gonghang) · [H5 在线演示](https://82.157.170.233/xingzhi/) · [实测结果](#在线体验与实测结果) · [界面设计参考](#界面设计参考) · [业务闭环](#业务闭环) · [工程亮点](#工程亮点) · [技术架构](#技术架构) · [代码导航](docs/code-map.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 **[公开应用源码：ZhangHuixiang1104/Gonghang](https://github.com/ZhangHuixiang1104/Gonghang)**，包含消费者端、商户 / 审核网页、服务端、Worker、共享契约和测试；Fork 自团队协作仓库，保留提交历史和全部分支。
 
-本仓库作为团队协作项目的个人作品集入口，整理产品、设计与工程实现，代码导航直接链接到上述个人 Fork。当前项目用于本地联调与竞赛演示，真实银行接入、生产支付及完整微信设备验收不属于已完成能力。
+本仓库作为团队协作项目的个人作品集入口，整理产品、设计与工程实现，代码导航直接链接到上述个人 Fork。项目提供本地开发环境及独立的消费者 H5 公网演示，资金与交易使用 Demo / 模拟数据；真实银行接入、生产支付及完整微信设备验收不属于已完成能力。
 
 | 产品入口 | 可以完成什么 |
 | --- | --- |
@@ -28,6 +28,21 @@
 | AI 助手 | 携带预算或月份上下文提问，理解最低日原因、整理需求与规划草稿 |
 | 我的 | 账户授权状态、主账户与应用内提醒偏好、演示环境信息 |
 | 商户与审核工作台 | 商户处理所属订单和取消退款；审核者查看获配周期与脱敏证据 |
+
+## 在线体验与实测结果
+
+[**打开 H5 演示**](https://82.157.170.233/xingzhi/) · [消费者演示账号、测试方法与完整验收记录](https://github.com/ZhangHuixiang1104/Gonghang/blob/main/xingzhi/doc/09-public-demo-and-evaluation.md)
+
+2026-12-23 的部署记录确认了 HTTPS、浏览器登录、未登录拦截、资金与预算接口、真实文字模型请求及静态资源加载。公网入口为独立消费者演示环境，资金与交易均为 Demo / Simulation，不代表真实银行账户或正式支付。
+
+| 工程场景 | 隔离实测结果 |
+| --- | --- |
+| 幂等确认与事务一致性 | 32 并发同键确认 × 3 轮，每轮仅生成 1 笔订单；付款任务准备每轮仅生成 1 个操作及其任务 |
+| 异步调度与故障恢复 | 32 个领取者竞争，每轮仅 1 个成功领取；三轮均完成租约到期接管，并拒绝旧执行者写回及已完成任务重放 |
+| Agent 工具与事实约束 | 32/32 轮真实 Agent 运行完成，8/8 次待确认草稿保留明确字段及待补信息，未新增订单或支付操作 |
+| 基础规则与数据库集成 | 19 项基础规则检查全部通过；数据库集成首轮 70/72 通过，补齐本地沙箱占位配置后重跑相关 Worker 文件 44/44 通过（重跑子集，不重复累计） |
+
+评测于 2026-12-22 在冻结源码的隔离环境中执行，使用合成资金事实及模拟渠道，Agent 调用真实云端文字模型。运行完成不等于回答准确率，并发正确性验证不代表公网 QPS 或生产吞吐上限。测试范围、失败原因与限制见[完整实测记录](https://github.com/ZhangHuixiang1104/Gonghang/blob/main/xingzhi/doc/09-public-demo-and-evaluation.md)。
 
 ## 界面设计参考
 
@@ -131,7 +146,7 @@ flowchart TB
 
 ## 演示与阅读
 
-当前展示提供项目材料与源码导航，尚无本仓库对应的公开在线演示地址。原协作仓库提供本地启动脚本和演示场景，微信工具、真机与 Sandbox 的验收范围分别记录。
+当前展示提供项目材料、源码导航及[消费者 H5 在线演示](https://82.157.170.233/xingzhi/)。演示账号和 2026-12-23 公网验收记录见[公开源码仓库的实测文档](https://github.com/ZhangHuixiang1104/Gonghang/blob/main/xingzhi/doc/09-public-demo-and-evaluation.md)。原协作仓库保留本地启动脚本；微信真机与支付宝 Sandbox 完整链路仍需独立验收。
 
 - [业务流程](docs/business-flow.md)：从资金事实、预算和 AI 草稿到变更评估与消费扩展。
 - [工程设计](docs/engineering.md)：现金流、幂等、并发、租约与多角色权限。
@@ -140,6 +155,6 @@ flowchart TB
 
 ## 协作与来源
 
-公开源码：[ZhangHuixiang1104/Gonghang](https://github.com/ZhangHuixiang1104/Gonghang)。上游协作仓库：[2116657276/Gonghang](https://github.com/2116657276/Gonghang)。本次材料基于 [`26fafed`](https://github.com/ZhangHuixiang1104/Gonghang/commit/26fafed6e40f6e4be2235237ea91c2e65e8eba06) 整理，源码链接固定到该版本。
+公开源码：[ZhangHuixiang1104/Gonghang](https://github.com/ZhangHuixiang1104/Gonghang)。上游协作仓库：[2116657276/Gonghang](https://github.com/2116657276/Gonghang)。原展示材料基于 [`26fafed`](https://github.com/ZhangHuixiang1104/Gonghang/commit/26fafed6e40f6e4be2235237ea91c2e65e8eba06) 整理，历史设计素材和原代码示例仍固定到该版本；本次同步补充 [2026-12-22/23 公网演示与工程验证记录](https://github.com/ZhangHuixiang1104/Gonghang/blob/main/xingzhi/doc/09-public-demo-and-evaluation.md)，不修改协作源码。
 
 这是团队协作项目的个人展示材料，描述的是项目整体能力，不将全部实现归为个人独立完成。应用源码由个人 Fork 提供，本展示仓库整理说明与设计材料，不包含业务数据库或私有配置；具体个人分工以实际参与记录为准。
